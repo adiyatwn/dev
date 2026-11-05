@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "0.84.2",
+  "lastChangelogVersion": "1.4.0",
   "hideThinkingBlock": false,
   "packages": [
     "npm:pi-free",
@@ -11,5 +11,5 @@
   "defaultModel": "stealth/ox-alpha",
   "defaultThinkingLevel": "high",
   "theme": "catppuccin",
-  "quietStartup": true
+  "quietStartup": false
 }
