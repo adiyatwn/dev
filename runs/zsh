@@ -61,6 +61,8 @@ if [ -f "$HOME/.zshrc" ] && [ ! -f "$HOME/.zshrc.bak" ]; then
 fi
 
 cat > "$HOME/.zshrc" << 'EOF'
+typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
+
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
@@ -90,9 +92,8 @@ alias vim='nvim'
 
 eval "$(zoxide init --cmd cd zsh)"
 
-typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
-
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+export FZF_DEFAULT_OPTS="--layout=reverse --border"
+source <(fzf --zsh)
 
 bindkey -s '^f' '$HOME/.local/scripts/tmux-sessionizer\n'
 bindkey -s '^t' '$HOME/.local/scripts/find-and-open\n'
