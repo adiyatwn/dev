@@ -2,6 +2,10 @@
 
 Personal dotfiles and automated development environment setup script, built around symlinking configuration files and running automated dependency scripts.
 
+The Arch/Hyprland desktop environment is maintained separately in
+[`arch-hyprland`](https://github.com/adiyatwn/arch-hyprland) so this repo can stay
+portable across CLI/dev machines.
+
 ---
 
 ## 🛠️ Included Configurations
@@ -25,13 +29,22 @@ cd ~/dev
 # 2. Run symlink installer script
 ./dev-env
 
-# Optional desktop profile flags:
-./dev-env --hyde        # Link HyDE desktop configs (Ghostty, Hyprland)
-./dev-env --specific    # Link Waybar / Hyprland configs
-
 # Perform a dry-run first (optional)
 ./dev-env --dry
 ```
+
+### 🖥️ Desktop Config
+
+On Arch + Hyprland, install the desktop config from the separate repo:
+
+```bash
+git clone https://github.com/adiyatwn/arch-hyprland.git ~/arch-hyprland
+cd ~/arch-hyprland
+./install.sh
+```
+
+That repo owns Hyprland, Waybar, Wofi, Ghostty, Dunst, btop, themes and
+wallpapers.
 
 ---
 

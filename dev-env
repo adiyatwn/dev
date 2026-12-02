@@ -2,14 +2,10 @@
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 dry="0"
-link_hyde="0"
-link_specific="0"
 
 while [[ $# > 0 ]]; do
   case "$1" in
     --dry) dry="1" ;;
-    --hyde) link_hyde="1" ;;
-    --specific) link_specific="1" ;;
     *) echo "Unknown flag: $1"; exit 1 ;;
   esac
   shift
@@ -68,13 +64,6 @@ link_file .ready-tmux "$HOME"
 mkdir -p "$HOME/.pi"
 link_file .config/pi/agent "$HOME/.pi"
 
-# Optional desktop profile configs
-if [[ "$link_specific" == "1" ]]; then
-  log "=== Linking .config_specific ==="
-  link_dir .config_specific "$HOME/.config"
-fi
-
-if [[ "$link_hyde" == "1" ]]; then
-  log "=== Linking .config_HyDE ==="
-  link_dir .config_HyDE "$HOME/.config"
-fi
+# Desktop config (Hyprland, Waybar, Ghostty, Dunst, btop, themes) lives in
+# ~/arch-hyprland and is installed by that repo's install.sh.
+log "Desktop config is managed separately: ~/arch-hyprland/install.sh"
